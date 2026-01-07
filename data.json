@@ -1,0 +1,127 @@
+{
+  "dictionary": [
+    {
+      "id": 1,
+      "czh": "你好",
+      "mandarin": "你好",
+      "category": "common",
+      "notes": "基本问候语",
+      "posTags": [
+        {"word": "你", "pos": "Pron"},
+        {"word": "好", "pos": "Adj"}
+      ],
+      "syntax": "S+V",
+      "usageCount": 0,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "czh": "食饱未",
+      "mandarin": "吃过了吗",
+      "category": "common",
+      "notes": "潮汕人常用问候语，相当于问好",
+      "posTags": [
+        {"word": "食", "pos": "V"},
+        {"word": "饱", "pos": "Adj"},
+        {"word": "未", "pos": "Aux"}
+      ],
+      "syntax": "V+Adj+Aux",
+      "usageCount": 0,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "czh": "我爱潮汕",
+      "mandarin": "我爱潮汕",
+      "category": "common",
+      "notes": "表达对家乡的热爱",
+      "posTags": [
+        {"word": "我", "pos": "Pron"},
+        {"word": "爱", "pos": "V"},
+        {"word": "潮汕", "pos": "N"}
+      ],
+      "syntax": "S+V+O",
+      "usageCount": 0,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "czh": "家己人",
+      "mandarin": "自己人",
+      "category": "idiom",
+      "notes": "潮汕人之间表示亲近的说法",
+      "posTags": [
+        {"word": "家己", "pos": "Pron"},
+        {"word": "人", "pos": "N"}
+      ],
+      "syntax": "Attr+N",
+      "usageCount": 0,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "czh": "去地块",
+      "mandarin": "去哪里",
+      "category": "common",
+      "notes": "询问地点",
+      "posTags": [
+        {"word": "去", "pos": "V"},
+        {"word": "地块", "pos": "N"}
+      ],
+      "syntax": "V+O",
+      "usageCount": 0,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "grammarRules": [
+    {
+      "id": 1,
+      "pattern": "V+Adj+Aux",
+      "description": "动词+形容词+助词构成疑问句式，'未'表示疑问语气",
+      "examples": ["食饱未", "睇清楚未", "做完成未"],
+      "category": "疑问句",
+      "confidence": 0.9,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "pattern": "S+V+O",
+      "description": "主谓宾基本句式结构",
+      "examples": ["我爱潮汕", "你食饭", "伊看书"],
+      "category": "陈述句",
+      "confidence": 0.95,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "pronunciation": {
+    "你": ["le2", "li2"],
+    "好": ["ho2"],
+    "食": ["ziah8"],
+    "饱": ["ba2"],
+    "未": ["bue7"],
+    "我": ["ua2"],
+    "伊": ["i1"],
+    "爱": ["ain3"],
+    "潮": ["dio5"],
+    "汕": ["suan1"],
+    "家": ["ge1"],
+    "己": ["gi6"],
+    "人": ["nang5"],
+    "去": ["ke3"],
+    "地": ["di7"],
+    "块": ["go3"]
+  },
+  "settings": {
+    "theme": "light",
+    "autoGrammar": true,
+    "autoSave": true,
+    "maxHistory": 50
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2024-01-01",
+    "description": "潮州话离线翻译器数据文件",
+    "charCount": 16,
+    "lastUpdated": "2024-01-01T00:00:00.000Z"
+  }
+}

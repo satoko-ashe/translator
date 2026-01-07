@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潮州话离线翻译器</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1><i class="fas fa-language"></i> 潮州话离线翻译器</h1>
+            <div class="header-controls">
+                <button id="toggleTheme" class="btn-icon" title="切换主题">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="importData" class="btn-icon" title="导入数据">
+                    <i class="fas fa-file-import"></i>
+                </button>
+                <button id="exportData" class="btn-icon" title="导出数据">
+                    <i class="fas fa-file-export"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：翻译界面 -->
+            <div class="translation-section">
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="mandarin">普通话 → 潮州话</button>
+                    <button class="lang-btn" data-lang="chaozhou">潮州话 → 普通话</button>
+                    <div class="swap-btn-container">
+                        <button id="swapLanguages" class="btn-icon" title="交换语言">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <div class="text-area-container">
+                        <textarea id="inputText" placeholder="请输入要翻译的文本..."></textarea>
+                        <div class="text-controls">
+                            <button id="clearInput" class="btn-small">
+                                <i class="fas fa-times"></i> 清空
+                            </button>
+                            <span class="char-count">0/500</span>
+                        </div>
+                    </div>
+                    
+                    <div class="translate-btn-container">
+                        <button id="translateBtn" class="btn-primary">
+                            <i class="fas fa-exchange-alt"></i> 翻译
+                        </button>
+                        <button id="listenInput" class="btn-secondary" title="朗读输入">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="text-area-container">
+                        <textarea id="outputText" readonly placeholder="翻译结果将显示在这里..."></textarea>
+                        <div class="text-controls">
+                            <button id="copyOutput" class="btn-small">
+                                <i class="fas fa-copy"></i> 复制
+                            </button>
+                            <button id="listenOutput" class="btn-small">
+                                <i class="fas fa-volume-up"></i> 朗读
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细分析区域 -->
+                <div class="analysis-section">
+                    <div class="section-tabs">
+                        <button class="tab-btn active" data-tab="parsing">句子成分解析</button>
+                        <button class="tab-btn" data-tab="pronunciation">逐字发音</button>
+                        <button class="tab-btn" data-tab="grammar">语法归纳</button>
+                        <button class="tab-btn" data-tab="examples">相似例句</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- 句子成分解析 -->
+                        <div id="parsing-tab" class="tab-pane active">
+                            <div class="sentence-diagram">
+                                <div class="sentence-structure"></div>
+                                <div class="word-breakdown"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 逐字发音 -->
+                        <div id="pronunciation-tab" class="tab-pane">
+                            <div class="pronunciation-grid"></div>
+                            <div class="ipa-notation">
+                                <h4>国际音标标注：</h4>
+                                <div class="ipa-text"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 语法归纳 -->
+                        <div id="grammar-tab" class="tab-pane">
+                            <div class="grammar-rules"></div>
+                            <div class="grammar-examples"></div>
+                        </div>
+                        
+                        <!-- 相似例句 -->
+                        <div id="examples-tab" class="tab-pane">
+                            <div class="examples-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：词库管理 -->
+            <div class="dictionary-section">
+                <div class="dictionary-header">
+                    <h3><i class="fas fa-book"></i> 自定义词库管理</h3>
+                    <div class="dictionary-controls">
+                        <button id="addEntry" class="btn-secondary">
+                            <i class="fas fa-plus"></i> 添加词条
+                        </button>
+                        <button id="searchToggle" class="btn-icon">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-box hidden">
+                    <input type="text" id="searchDictionary" placeholder="搜索词库...">
+                    <select id="searchCategory">
+                        <option value="all">所有分类</option>
+                        <option value="common">常用句</option>
+                        <option value="idiom">俗语/成语</option>
+                        <option value="special">特殊句式</option>
+                    </select>
+                </div>
+
+                <div class="dictionary-list">
+                    <!-- 词条将通过JS动态生成 -->
+                </div>
+
+                <!-- 词条编辑模态框 -->
+                <div id="entryModal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>编辑词条</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="entryForm">
+                                <div class="form-group">
+                                    <label>潮州话句子：</label>
+                                    <textarea id="czhSentence" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>普通话翻译：</label>
+                                    <textarea id="mandarinSentence" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>分类：</label>
+                                    <select id="entryCategory">
+                                        <option value="common">常用句</option>
+                                        <option value="idiom">俗语/成语</option>
+                                        <option value="special">特殊句式</option>
+                                        <option value="custom">自定义</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>备注/解释：</label>
+                                    <textarea id="entryNotes"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>词性标注：</label>
+                                    <div class="pos-tagging">
+                                        <div class="pos-instruction">
+                                            <small>点击下方词语标注词性，支持：名词(N)、动词(V)、形容词(Adj)、副词(Adv)、代词(Pron)、介词(Prep)、连词(Conj)、助词(Aux)</small>
+                                        </div>
+                                        <div class="word-tags" id="wordTagsContainer"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>句子成分划分：</label>
+                                    <div class="syntax-structure">
+                                        <div class="syntax-input">
+                                            <input type="text" id="syntaxPattern" placeholder="例如：S+V+O">
+                                            <small>使用：S(主语)、V(谓语)、O(宾语)、C(补语)、A(状语)、Attr(定语)</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary close-modal">取消</button>
+                            <button type="submit" form="entryForm" class="btn-primary">保存</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <footer class="footer">
+            <div class="stats">
+                <span>词库条目：<span id="entryCount">0</span></span>
+                <span>语法规则：<span id="grammarCount">0</span></span>
+                <span>字音库：<span id="pronunciationCount">0</span></span>
+            </div>
+            <div class="version">v1.0.0 | 离线潮州话翻译器</div>
+        </footer>
+    </div>
+
+    <!-- 导入文件输入 -->
+    <input type="file" id="fileImport" accept=".json" hidden>
+    
+    <script src="script.js"></script>
+</body>
+</html>
